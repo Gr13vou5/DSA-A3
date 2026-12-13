@@ -6,6 +6,8 @@
 #include "LinearProbingHashTable.h"
 #include "WeightedGraph.h"
 
+using namespace std;
+
 struct RouteResult {
     std::vector<std::string> stopIds;
     long long totalMinutes;
@@ -33,6 +35,10 @@ class BKMove {
 private:
     // TODO Q5-Q6: store stops, the required hash table and graph.
     // Students decide their private attributes and helper methods.
+    LinearProbingHashTable stopTable;
+    WeightedGraph graph;
+    vector<string> stopNames;
+    RouteResult toRouteResult(const PathResult& path) const;
 public:
     explicit BKMove(std::size_t maxStops = 101);
     bool addStop(const std::string& stopId);
